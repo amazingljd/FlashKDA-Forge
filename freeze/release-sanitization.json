@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Record the relationship between private historical artifacts and the sanitized public release without exposing local paths or resource identifiers.",
+  "policy": [
+    "Numerical samples, correctness verdicts, workload parameters and source hashes are unchanged.",
+    "Local paths, device UUIDs, historical run identifiers and internal task names are removed or replaced with descriptive labels.",
+    "The historical benchmark changes only reference-helper import identifiers; the reference helper keeps its numerical logic and uses a portable default output directory.",
+    "Staging-only service runners, overlays and generated manifests are not part of the public source distribution.",
+    "The public main branch starts from a single sanitized release commit rather than publishing private staging history."
+  ],
+  "historical_content_sha256": {
+    "evidence/v11/benchmark.py": "1015d5363d171193dd4171c1a97bf8b5f97d7339d3327cbc8d9b72619b46d8a7",
+    "evidence/v11/vllm_kda_reference.py": "fa47cd2b36fef2de0bf874eb728d2c40ab332f3b31f6d559a6065603aba967bc",
+    "evidence/v11/combined-correctness.json": "c9ade2624bd88e0af72bf0419e44d211680b649e64f39d2d648158bb56abbd3e",
+    "evidence/v11/fair-e2e-v11-r2.yaml": "4766f0c185a13606c5cd3ea9343c8c2319b3ef6165d71067668acf15175777e7",
+    "evidence/v11/fair-e2e.json": "be58cbb07cf2d3f3a1c17f1f1821bbecd9ded7e332b28dfd03f065ea919e9998",
+    "evidence/v11/performance.json": "f18c13785d253474293273ea475a22b3101a3f014be9dd00e93169430ee91c76"
+  },
+  "verification": "The current public file hashes are recorded in freeze/manifest.json. tools/verify_evidence.py checks the preserved numerical fields."
+}

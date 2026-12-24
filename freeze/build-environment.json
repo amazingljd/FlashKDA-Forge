@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "project": "FlashKDA-Forge",
+  "release_sanitization": "Local paths, container names and physical device identifiers are omitted. Toolchain, source, binary and result hashes are retained.",
+  "original_build": {
+    "source": "V11 csrc/flashkda_cuda.cu",
+    "source_sha256": "f9938dc29d526a937b828ba608534ce80df34895f84811abfb0ec5d9b1ac1a26",
+    "extension_sha256": "395b676065be5a3732af163629736ba7f2b24324c4242384ca19ca44b851fe27",
+    "build_log_path": null,
+    "build_log_note": "Historical local build log; hash-recorded but not distributed",
+    "build_log_sha256": "e9a7480a9abdde749811d9c9363231d59d88c8d98264a1c1c843708c2d4c791d",
+    "nvcc_threads": 4,
+    "cpath_note": "The historical build used compile-only cusparse/cusolver declarations. A complete CUDA development installation should provide the real headers; no local include path is distributed.",
+    "architecture": "sm_90a",
+    "cxx_flags": ["-O3", "-std=c++17"],
+    "nvcc_flags": ["-O3", "-std=c++17", "--use_fast_math", "--expt-relaxed-constexpr", "--expt-extended-lambda", "-lineinfo", "-Xptxas=-v", "--threads 4", "-gencode arch=compute_90a,code=sm_90a"],
+    "link_flags": ["-lcuda"],
+    "strict_split4_resource_evidence": {
+      "registers": 128,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "source": "Original build-log ptxas output",
+      "sass_verified": false,
+      "sass_note": "nvdisasm was unavailable in the original analysis; no instruction-level claim is made"
+    }
+  },
+  "toolchain_observed_2026_12_07": {
+    "python": "3.12.3",
+    "pytorch": "2.13.0+cu130",
+    "setuptools": "80.10.2",
+    "cuda_compiler": "13.0.88",
+    "torch_cuda": "13.0",
+    "driver": "590.48.01",
+    "glibc": "2.35"
+  },
+  "historical_gpu": {
+    "name": "NVIDIA H100 PCIe",
+    "memory_total_mib": 81559
+  },
+  "runtime_reference": {
+    "model_name": "Kimi-Linear-48B-A3B-Instruct",
+    "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+    "model_revision_source": "Historical V11 manifest; the model config contained model_type=kimi_linear but no revision field, and no full weight hash was computed",
+    "storage": "Read-only SSD mount; no local host path is distributed",
+    "vllm_source_commit": "5df63a7203cdb9328d824a27b682e77c7b9928be",
+    "vllm_version": "0.32.0",
+    "triton_version": "3.7.1"
+  },
+  "reproducibility_note": "Source is authoritative. Rebuilt binaries may differ because of paths and toolchain metadata. The original binary is hash-recorded but not distributed."
+}

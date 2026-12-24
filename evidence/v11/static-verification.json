@@ -1,0 +1,93 @@
+{
+  "scope": "CPU-only structural verification; no CUDA kernel was executed",
+  "coverage": {
+    "split4_update_coordinate_pairs": 4096,
+    "split4_output_coordinate_pairs": 4096,
+    "split4_update_unique_coordinates": 4096,
+    "split4_output_unique_coordinates": 4096,
+    "split4_update_all_once": true,
+    "split4_output_all_once": true,
+    "whole_state_update_all_once": true,
+    "initial_and_final_use_update_ownership": true
+  },
+  "payloads": {
+    "2": {
+      "rows_per_block": 64,
+      "update_mapping": {
+        "active_warps": 8,
+        "tiles_per_thread": 4,
+        "bf16_elements_per_thread": 32,
+        "bf16_32bit_registers_per_thread": 16,
+        "fp32_master_registers_per_thread": 32,
+        "combined_payload_registers_per_thread": 48
+      },
+      "output_mapping_if_also_used_for_update": {
+        "active_warps": 4,
+        "tiles_per_active_thread": 8,
+        "bf16_elements_per_active_thread": 64,
+        "bf16_32bit_registers_per_active_thread": 32,
+        "fp32_master_registers_per_active_thread": 64,
+        "combined_payload_registers_per_active_thread": 96
+      }
+    },
+    "4": {
+      "rows_per_block": 32,
+      "update_mapping": {
+        "active_warps": 8,
+        "tiles_per_thread": 2,
+        "bf16_elements_per_thread": 16,
+        "bf16_32bit_registers_per_thread": 8,
+        "fp32_master_registers_per_thread": 16,
+        "combined_payload_registers_per_thread": 24
+      },
+      "output_mapping_if_also_used_for_update": {
+        "active_warps": 2,
+        "tiles_per_active_thread": 8,
+        "bf16_elements_per_active_thread": 64,
+        "bf16_32bit_registers_per_active_thread": 32,
+        "fp32_master_registers_per_active_thread": 64,
+        "combined_payload_registers_per_active_thread": 96
+      }
+    },
+    "8": {
+      "rows_per_block": 16,
+      "update_mapping": {
+        "active_warps": 8,
+        "tiles_per_thread": 1,
+        "bf16_elements_per_thread": 8,
+        "bf16_32bit_registers_per_thread": 4,
+        "fp32_master_registers_per_thread": 8,
+        "combined_payload_registers_per_thread": 12
+      },
+      "output_mapping_if_also_used_for_update": {
+        "active_warps": 1,
+        "tiles_per_active_thread": 8,
+        "bf16_elements_per_active_thread": 64,
+        "bf16_32bit_registers_per_active_thread": 32,
+        "fp32_master_registers_per_active_thread": 64,
+        "combined_payload_registers_per_active_thread": 96
+      }
+    }
+  },
+  "split4_shared_bytes": {
+    "baseline_dynamic": 71232,
+    "register_master_dynamic": 54336,
+    "removed_master": 16896,
+    "remaining_bf16_state_allocation": 12288
+  },
+  "split4_logical_state_shared_traffic_per_tile": {
+    "baseline_bf16_output_read": 8192,
+    "baseline_bf16_update_read": 8192,
+    "baseline_bf16_update_write": 8192,
+    "baseline_master_read": 16384,
+    "baseline_master_write": 16384,
+    "register_master_total": 16384,
+    "removed_total": 40960
+  },
+  "ordinary8192_if_strict_path_on_all_64_blocks": {
+    "tiles_per_block": 512,
+    "blocks": 64,
+    "removed_state_shared_bytes": 1342177280,
+    "hbm_initial_final_workspace_change_bytes": 0
+  }
+}

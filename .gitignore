@@ -1,0 +1,15 @@
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+validation/phase1/
+validation/service/
+*.nsys-rep
+*.sqlite
+*.pt
+*.log
+core
+core.*

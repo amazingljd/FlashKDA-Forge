@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "release_sanitization": "Local paths, run identifiers and device identifiers are redacted; numerical results are unchanged.",
+  "candidate": "fwd_adapter raw-QK in-K1 normalization",
+  "flash_kda_path": "historical frozen flash_kda/__init__.py",
+  "extension_path": null,
+  "extension_sha256": "395b676065be5a3732af163629736ba7f2b24324c4242384ca19ca44b851fe27",
+  "device": "NVIDIA H100 PCIe",
+  "device_uuid": null,
+  "softplus": [
+    {
+      "magnitude": 5.0,
+      "lengths": [
+        16
+      ],
+      "output": {
+        "max_abs": 0.000244140625,
+        "rmse": 2.3212041924125515e-05,
+        "rmse_ratio": 0.008033939637243748
+      },
+      "final_state": {
+        "max_abs": 0.002599388360977173,
+        "rmse": 0.00018001404532697052,
+        "rmse_ratio": 0.003779638558626175
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 16.0,
+      "lengths": [
+        1
+      ],
+      "output": {
+        "max_abs": 6.103515625e-05,
+        "rmse": 1.8240483768749982e-05,
+        "rmse_ratio": 0.005186318885535002
+      },
+      "final_state": {
+        "max_abs": 0.002716064453125,
+        "rmse": 0.0001968072756426409,
+        "rmse_ratio": 0.004623702727258205
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 16.0,
+      "lengths": [
+        4
+      ],
+      "output": {
+        "max_abs": 0.0001220703125,
+        "rmse": 2.150925502064638e-05,
+        "rmse_ratio": 0.00501988036558032
+      },
+      "final_state": {
+        "max_abs": 0.001819610595703125,
+        "rmse": 0.00019324632012285292,
+        "rmse_ratio": 0.0047332909889519215
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 16.0,
+      "lengths": [
+        8
+      ],
+      "output": {
+        "max_abs": 0.0001220703125,
+        "rmse": 1.1670698768284637e-05,
+        "rmse_ratio": 0.002370608039200306
+      },
+      "final_state": {
+        "max_abs": 0.001617431640625,
+        "rmse": 0.00013718416448682547,
+        "rmse_ratio": 0.002498778747394681
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 16.0,
+      "lengths": [
+        16
+      ],
+      "output": {
+        "max_abs": 0.0001220703125,
+        "rmse": 9.550745744490996e-06,
+        "rmse_ratio": 0.002425767481327057
+      },
+      "final_state": {
+        "max_abs": 0.002288818359375,
+        "rmse": 6.639280763920397e-05,
+        "rmse_ratio": 0.001771319075487554
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 91.0,
+      "lengths": [
+        1
+      ],
+      "output": {
+        "max_abs": 6.103515625e-05,
+        "rmse": 7.597503554279683e-06,
+        "rmse_ratio": 0.0037725430447608232
+      },
+      "final_state": {
+        "max_abs": 0.00104522705078125,
+        "rmse": 8.577710832469165e-05,
+        "rmse_ratio": 0.0037723772693425417
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 16.0,
+      "lengths": [
+        64
+      ],
+      "output": {
+        "max_abs": 0.000244140625,
+        "rmse": 1.4935289982531685e-05,
+        "rmse_ratio": 0.0031744660809636116
+      },
+      "final_state": {
+        "max_abs": 0.00238037109375,
+        "rmse": 0.00010353804827900603,
+        "rmse_ratio": 0.0026504278648644686
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 91.0,
+      "lengths": [
+        64
+      ],
+      "output": {
+        "max_abs": 0.000244140625,
+        "rmse": 1.3327890883374494e-05,
+        "rmse_ratio": 0.0030463195871561766
+      },
+      "final_state": {
+        "max_abs": 0.00189971923828125,
+        "rmse": 0.00010233355715172365,
+        "rmse_ratio": 0.0020739175379276276
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 16.0,
+      "lengths": [
+        17,
+        31
+      ],
+      "output": {
+        "max_abs": 0.000244140625,
+        "rmse": 1.1628179890976753e-05,
+        "rmse_ratio": 0.0029150142800062895
+      },
+      "final_state": {
+        "max_abs": 0.0020141899585723877,
+        "rmse": 0.0001566784194437787,
+        "rmse_ratio": 0.0040077450685203075
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "magnitude": 91.0,
+      "lengths": [
+        5,
+        9,
+        16
+      ],
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 1.851604065450374e-05,
+        "rmse_ratio": 0.0034162357915192842
+      },
+      "final_state": {
+        "max_abs": 0.0019378662109375,
+        "rmse": 0.00012134978169342503,
+        "rmse_ratio": 0.0023238800931721926
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    }
+  ],
+  "bounded": [
+    {
+      "length": 1,
+      "output": {
+        "max_abs": 0.0001220703125,
+        "rmse": 2.7063018933404237e-05,
+        "rmse_ratio": 0.006384371314197779
+      },
+      "final_state": {
+        "max_abs": 0.0046347975730896,
+        "rmse": 0.0003215721226297319,
+        "rmse_ratio": 0.004992753732949495
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 4,
+      "output": {
+        "max_abs": 0.0003662109375,
+        "rmse": 3.22272207995411e-05,
+        "rmse_ratio": 0.0071190535090863705
+      },
+      "final_state": {
+        "max_abs": 0.003276735544204712,
+        "rmse": 0.00021330747404135764,
+        "rmse_ratio": 0.0041394610889256
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 8,
+      "output": {
+        "max_abs": 0.0003662109375,
+        "rmse": 4.365096538094804e-05,
+        "rmse_ratio": 0.006113509181886911
+      },
+      "final_state": {
+        "max_abs": 0.005660027265548706,
+        "rmse": 0.00024677757755853236,
+        "rmse_ratio": 0.004369288682937622
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 16,
+      "output": {
+        "max_abs": 0.0001220703125,
+        "rmse": 2.056061930488795e-05,
+        "rmse_ratio": 0.0060181329026818275
+      },
+      "final_state": {
+        "max_abs": 0.001459166407585144,
+        "rmse": 0.00012883704039268196,
+        "rmse_ratio": 0.0039550974033772945
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 17,
+      "output": {
+        "max_abs": 0.0001220703125,
+        "rmse": 1.770145354385022e-05,
+        "rmse_ratio": 0.0054653966799378395
+      },
+      "final_state": {
+        "max_abs": 0.004373371601104736,
+        "rmse": 0.00022792092931922525,
+        "rmse_ratio": 0.0045110201463103294
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 31,
+      "output": {
+        "max_abs": 0.0003662109375,
+        "rmse": 2.6355271984357387e-05,
+        "rmse_ratio": 0.005524252075701952
+      },
+      "final_state": {
+        "max_abs": 0.003789246082305908,
+        "rmse": 0.00022343173623085022,
+        "rmse_ratio": 0.0043241241946816444
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 64,
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 2.771969957393594e-05,
+        "rmse_ratio": 0.005310113541781902
+      },
+      "final_state": {
+        "max_abs": 0.00366249680519104,
+        "rmse": 0.00019311418873257935,
+        "rmse_ratio": 0.0043104360811412334
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 257,
+      "output": {
+        "max_abs": 0.000732421875,
+        "rmse": 2.4659248083480634e-05,
+        "rmse_ratio": 0.0058280485682189465
+      },
+      "final_state": {
+        "max_abs": 0.0037796497344970703,
+        "rmse": 0.00035232145455665886,
+        "rmse_ratio": 0.00571864889934659
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 512,
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 2.6120394977624528e-05,
+        "rmse_ratio": 0.005732040386646986
+      },
+      "final_state": {
+        "max_abs": 0.009544670581817627,
+        "rmse": 0.0003296055947430432,
+        "rmse_ratio": 0.0047133490443229675
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "length": 1024,
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 2.398516699031461e-05,
+        "rmse_ratio": 0.005531024653464556
+      },
+      "final_state": {
+        "max_abs": 0.00272253155708313,
+        "rmse": 0.00012021128350170329,
+        "rmse_ratio": 0.0039725531823933125
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    }
+  ],
+  "real_replays": [
+    {
+      "output": {
+        "max_abs": 0.0068359375,
+        "rmse": 6.321415276033804e-05,
+        "rmse_ratio": 0.05046714469790459
+      },
+      "final_state": {
+        "max_abs": 0.3677709102630615,
+        "rmse": 0.0007888302206993103,
+        "rmse_ratio": 0.05070130527019501
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true,
+      "dump": null,
+      "layer_idx": 2,
+      "tp_rank": 0
+    },
+    {
+      "output": {
+        "max_abs": 0.000244140625,
+        "rmse": 9.165018127532676e-06,
+        "rmse_ratio": 0.0062349457293748856
+      },
+      "final_state": {
+        "max_abs": 0.008242785930633545,
+        "rmse": 0.0002284979709656909,
+        "rmse_ratio": 0.004140809644013643
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true,
+      "dump": null,
+      "layer_idx": 20,
+      "tp_rank": 1
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "verified_from_sanitized_release_json": true,
+  "source_note": "Historical numerical fields are unchanged; local paths and device identifiers are redacted in the public evidence.",
+  "performance_8192_ms": {
+    "ordinary": 0.6599505775504642,
+    "steep16": 0.8629720899793837,
+    "steep91": 0.8503406239880456
+  },
+  "performance_sample_count_per_row": 90,
+  "fair_p16": {
+    "workload": "P16",
+    "client_ttft_speedup_of_means": 1.0446031106499682,
+    "server_ttft_speedup_of_means": 1.0454599653324337,
+    "client_paired_wins": "10/10",
+    "server_paired_wins": "10/10",
+    "all_token_ids_equal": true,
+    "statistics": "descriptive only; no significance claim"
+  },
+  "stress": {
+    "passed": 192,
+    "failed": 0
+  },
+  "split4_register_master_observed": true,
+  "known_prefix_cancellation_limit_reproduced": true
+}

@@ -1,0 +1,247 @@
+schema_version: 1
+release_sanitization: Local paths, device identifiers and historical task names are redacted; workload and numerical fields are unchanged.
+run_id: historical-v11-fair-r2
+task: baseline-and-mixed
+model:
+  name: Kimi-Linear-48B-A3B-Instruct
+  revision: e1df551a447157d4658b573f9a695d57658590e9
+  served_name: kimi-linear-48b
+runtime:
+  source_commit: 5df63a7203cdb9328d824a27b682e77c7b9928be
+  cache_policy: historical persistent compilation caches; local paths redacted
+  cudnn_revision: 7e9b207b9e04f683712bf88ae91dba78c68f64ee
+  kda_h100_revision: 6b1ae67de03bdc0728eb9ff6266940b36b39df60
+  flashkda_revision: b8a96a6db49e785ba0ee103e9d87d2588ffcc4f2
+  implementation_source: historical frozen V11 Python and extension
+hardware:
+  gpu: NVIDIA H100 PCIe
+  gpu_count: 2
+server:
+  host: 127.0.0.1
+  port: 8000
+  dtype: bfloat16
+  tensor_parallel_size: 2
+  max_model_len: 32768
+  max_num_batched_tokens: 4096
+  max_num_seqs: 32
+  gpu_memory_utilization: 0.9
+  enable_prefix_caching: false
+  mamba_cache_mode: align
+  mamba_cache_dtype: bfloat16
+  mamba_ssm_cache_dtype: float32
+  kv_cache_dtype: auto
+  kda_prefill_backend: triton
+  attention_config:
+    backend: FLASH_ATTN_MLA
+    mla_prefill_backend: FLASH_ATTN
+  kda_overlay_backend: v11
+  kda_steep_fallback: '0'
+  trace_path: false
+  trace_numerics: false
+client:
+  startup_timeout_sec: 1800
+  temperature: 0
+observability:
+  actual_backend: v11
+  triton_fallback: false
+  implementation: combined-v11 K1 dual-column blocking plus split4 register-resident
+    FP32 master
+  kernel_build: combined-v11 395b676065be5a3732af163629736ba7f2b24324c4242384ca19ca44b851fe27
+  scoring: true
+  trace_path: false
+  trace_numerics: false
+workloads:
+  P8:
+    input: 8192
+    output: 128
+  P16:
+    input: 16384
+    output: 128
+  D512:
+    input: 512
+    output: 512
+datasets:
+  P8-r1-i0:
+    path: P8-r1-i0.json
+    tokens: 8192
+    sha256: c81db83e7b649b79b0651a73b2317651b9c3b7e7ff9de5e52c7232a2d79c26bb
+  P8-r1-i1:
+    path: P8-r1-i1.json
+    tokens: 8192
+    sha256: 8250fd5a728c87372e0e7efb8f5d19992f952cb4d430555eefbb7242086dc491
+  P8-r1-i2:
+    path: P8-r1-i2.json
+    tokens: 8192
+    sha256: 5a74e16012adba001eefcdc4915a70ccdbb1f1c5ac54f81eb8055338a9f64899
+  P8-r1-i3:
+    path: P8-r1-i3.json
+    tokens: 8192
+    sha256: d63a8a54fdf957e5af2cf6ac2742ef929b0c38f17348e254f237fced97bc9e36
+  P8-r2-i0:
+    path: P8-r2-i0.json
+    tokens: 8192
+    sha256: f1691545f6bd65a47a31f698988e03b85bc53b130d5e980f3e4b5646b456e837
+  P8-r2-i1:
+    path: P8-r2-i1.json
+    tokens: 8192
+    sha256: 85ca7c02643a7515b56549af553f90e0c7499299682f108fdd04f20c442b7fe1
+  P8-r2-i2:
+    path: P8-r2-i2.json
+    tokens: 8192
+    sha256: 5dffbb7e297c8c191956a530c451c15aa12cbd2f02a968004569d612e1bdd1b3
+  P8-r2-i3:
+    path: P8-r2-i3.json
+    tokens: 8192
+    sha256: 2daaae5e69f29e1dc225ea3ec7329a359ac271eee0cf901231f116e81e649904
+  P8-r3-i0:
+    path: P8-r3-i0.json
+    tokens: 8192
+    sha256: 0bc23cffe5545069b0960d366b66a73bc5c2ace32a9fc58719d6eb0ae8d3bad6
+  P8-r3-i1:
+    path: P8-r3-i1.json
+    tokens: 8192
+    sha256: 3155aeb4ae390b9c81522945ecd2e62fe5fb318d77740f2379aad7a78038feaf
+  P8-r3-i2:
+    path: P8-r3-i2.json
+    tokens: 8192
+    sha256: 5b487123780ff349cd9adb6f8046d6e97ec0d9564b0ea0d3ab3c246c607faf62
+  P8-r3-i3:
+    path: P8-r3-i3.json
+    tokens: 8192
+    sha256: f6c746bce2e71b181ff70a368b361a7a685e07c1b244334934c82cde63866482
+  P16-r1-i0:
+    path: P16-r1-i0.json
+    tokens: 16384
+    sha256: 81c7a5f043da7fd8ff8fb42257fba6d85bf36615527772fd56993466f5a9f8e0
+  P16-r1-i1:
+    path: P16-r1-i1.json
+    tokens: 16384
+    sha256: d551cbd45a9697b6cb184bd6b5b47183cf6b9f0a061211d6ba11ccf79068e574
+  P16-r1-i2:
+    path: P16-r1-i2.json
+    tokens: 16384
+    sha256: e1f83ee7bd6db8157436637df8e907171e6636678e48776a29e49f9221b8db90
+  P16-r1-i3:
+    path: P16-r1-i3.json
+    tokens: 16384
+    sha256: a60155682293276ed226463de794a1010cfa35bfc7b5f85b8843a6ed1a0ab566
+  P16-r2-i0:
+    path: P16-r2-i0.json
+    tokens: 16384
+    sha256: 7128582074205c8ddff4a0608f4f08fc4959c8a2e502e692fd3b7e266abbe8a7
+  P16-r2-i1:
+    path: P16-r2-i1.json
+    tokens: 16384
+    sha256: ae66725de3d0fd0597a2c717134aafebc1c187c13d27eb8c7ad9289b9cb318a9
+  P16-r2-i2:
+    path: P16-r2-i2.json
+    tokens: 16384
+    sha256: 13bc0afc519b499de543a4f1f2d91b4266bf4f7a35a0a6b76717a8132892333c
+  P16-r2-i3:
+    path: P16-r2-i3.json
+    tokens: 16384
+    sha256: 37a2213f0ec9269311d10c25b9159a52fca4c241c313bb6e54b00733ae0d9b8a
+  P16-r3-i0:
+    path: P16-r3-i0.json
+    tokens: 16384
+    sha256: caaf5dc49274d59afebf564790f1fa85f8f2e04e8fa796f8d3383f68e1882f7e
+  P16-r3-i1:
+    path: P16-r3-i1.json
+    tokens: 16384
+    sha256: bbd10249abf98afb11e35b04df5c31bd53007d63f2a7de8d52adb58a6bf6e457
+  P16-r3-i2:
+    path: P16-r3-i2.json
+    tokens: 16384
+    sha256: 6cf281c9e18ff1b4b8b366b3caaae2aa834032bb8905160d191883817e15c284
+  P16-r3-i3:
+    path: P16-r3-i3.json
+    tokens: 16384
+    sha256: 7a5061976d077b86275e74d59db31ed366d5cfa8080e4f46f4bb10b69cc3efa7
+  D512-r1-i0:
+    path: D512-r1-i0.json
+    tokens: 512
+    sha256: 773e67c89a2ba5acebf163587aff55d37f6d9356e90cdbc402d93ff7601ff488
+  D512-r1-i1:
+    path: D512-r1-i1.json
+    tokens: 512
+    sha256: b22cb3b219b41a634592db5c8b25d09140d87c661127d12ccb79dc478da6f23a
+  D512-r1-i2:
+    path: D512-r1-i2.json
+    tokens: 512
+    sha256: 4a30509b3e8d61fc8a0f76248f5cd4cb06a4e34e34be2b5f33405f54d9bbe55f
+  D512-r1-i3:
+    path: D512-r1-i3.json
+    tokens: 512
+    sha256: 5052a42b1b119cd1f8f45ccce5b539e9abbb7a1f644cd052e0ec32c5f41a550d
+  D512-r2-i0:
+    path: D512-r2-i0.json
+    tokens: 512
+    sha256: 416c056309488cb061026f6920782cc1f08175895fc84944f69dff862d0b766a
+  D512-r2-i1:
+    path: D512-r2-i1.json
+    tokens: 512
+    sha256: 19d7a82203c8e3fd0fcf3241e29ce3e17437cf7b06343f76e9a85df0ba1921df
+  D512-r2-i2:
+    path: D512-r2-i2.json
+    tokens: 512
+    sha256: d6449e5c96ecf132c3802c5671c4ac9235e93b5eb9139d5e7f56b24241d05496
+  D512-r2-i3:
+    path: D512-r2-i3.json
+    tokens: 512
+    sha256: 11a86c9ba4dea04df0ecaebdca42d99ef6944d6e4ead32d7bcc2d1e4607cb90b
+  D512-r3-i0:
+    path: D512-r3-i0.json
+    tokens: 512
+    sha256: 26d6c44aaa05fb3ad12833b8c4a02190bea84d413224fadd67511867d5c1d31f
+  D512-r3-i1:
+    path: D512-r3-i1.json
+    tokens: 512
+    sha256: 040e4ff0076944e2100d4593d4f132cac5d750fb2e6b1c4d4a59cc3095d68ce9
+  D512-r3-i2:
+    path: D512-r3-i2.json
+    tokens: 512
+    sha256: 3c9ee434e0dc913a690f4ab95124c42ae52d359985977987d7ed872ed961fa64
+  D512-r3-i3:
+    path: D512-r3-i3.json
+    tokens: 512
+    sha256: 2533f3e45e998c261a51b512f52d1f3e258fba8f2234ab18564585deaef4abba
+conditions:
+- kind: baseline
+  workload: P16
+  concurrency: 1
+  repeat: 1
+  dataset_repeat: 1
+- kind: baseline
+  workload: P16
+  concurrency: 1
+  repeat: 2
+  dataset_repeat: 2
+- kind: baseline
+  workload: P16
+  concurrency: 1
+  repeat: 3
+  dataset_repeat: 3
+- kind: baseline
+  workload: P16
+  concurrency: 1
+  repeat: 4
+  dataset_repeat: 1
+- kind: baseline
+  workload: P16
+  concurrency: 1
+  repeat: 5
+  dataset_repeat: 2
+warmup:
+  requests:
+  - workload: D512
+    repeat: 1
+    index: 0
+    output_tokens: 8
+  - workload: P16
+    repeat: 1
+    index: 0
+    output_tokens: 8
+  - workload: P16
+    repeat: 2
+    index: 0
+    output_tokens: 8

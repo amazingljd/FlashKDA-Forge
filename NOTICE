@@ -1,0 +1,28 @@
+FlashKDA-Forge is an independent, experimental project. It is not an official
+Moonshot AI or NVIDIA project, is not endorsed by either organization, and is
+not the upstream FlashKDA repository.
+
+The frozen V11 implementation carries Copyright 2026 INT21 AI and MIT license
+headers. Its upstream base is KDA-H100 (INT21 AI), revision
+6b1ae67de03bdc0728eb9ff6266940b36b39df60, MIT License:
+https://github.com/Int21-AI/KDA-H100
+
+The public operator contract and comparison implementation refer to FlashKDA,
+revision b8a96a6db49e785ba0ee103e9d87d2588ffcc4f2, Copyright 2026 MoonshotAI,
+MIT License:
+https://github.com/MoonshotAI/FlashKDA
+
+The historical V11 comparison used vLLM revision
+5df63a7203cdb9328d824a27b682e77c7b9928be (Apache License 2.0) and Triton
+3.7.1. vLLM and Triton are external test/runtime dependencies and are not
+vendored here. Triton's license is included for attribution; consult the
+license corresponding to the exact dependency revision before redistribution:
+https://github.com/triton-lang/triton
+
+NVIDIA CUDA, PyTorch, Python packaging tools, and the Kimi model are likewise
+external dependencies. No license or redistribution right for those external
+artifacts is granted by this repository.
+
+See LICENSE and licenses/. The copyright and license texts are preserved as
+found; publication requires a final maintainer review of provenance and the
+right to redistribute all included material.

@@ -1,0 +1,217 @@
+{
+  "rows": [
+    {
+      "name": "mixed_raw_qk",
+      "length": 16,
+      "heads": 16,
+      "expected_path": "split4_shared_master",
+      "output": {
+        "max_abs": 0.000244140625,
+        "rmse": 1.754507320583798e-05,
+        "rmse_ratio": 0.0037643020041286945
+      },
+      "final_state": {
+        "max_abs": 0.002216428518295288,
+        "rmse": 0.00012930139200761914,
+        "rmse_ratio": 0.0023833061568439007
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "name": "mixed_raw_qk",
+      "length": 64,
+      "heads": 16,
+      "expected_path": "split4_shared_master",
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 1.5938421711325645e-05,
+        "rmse_ratio": 0.003633005078881979
+      },
+      "final_state": {
+        "max_abs": 0.003579556941986084,
+        "rmse": 0.00013057126489002258,
+        "rmse_ratio": 0.002961483784019947
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "name": "mixed_raw_qk",
+      "length": 1024,
+      "heads": 16,
+      "expected_path": "split4_shared_master",
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 1.6095918908831663e-05,
+        "rmse_ratio": 0.003571124281734228
+      },
+      "final_state": {
+        "max_abs": 0.0023497939109802246,
+        "rmse": 0.0001371894613839686,
+        "rmse_ratio": 0.0029315792489796877
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "name": "mixed_raw_qk",
+      "length": 4096,
+      "heads": 16,
+      "expected_path": "split4_shared_master",
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 1.607289959792979e-05,
+        "rmse_ratio": 0.0035920084919780493
+      },
+      "final_state": {
+        "max_abs": 0.002549082040786743,
+        "rmse": 0.0001244539744220674,
+        "rmse_ratio": 0.003012139815837145
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "name": "mixed_raw_qk",
+      "length": 8192,
+      "heads": 16,
+      "expected_path": "split4_shared_master",
+      "output": {
+        "max_abs": 0.000732421875,
+        "rmse": 1.6137973943841644e-05,
+        "rmse_ratio": 0.003589872969314456
+      },
+      "final_state": {
+        "max_abs": 0.00335693359375,
+        "rmse": 0.00016189226880669594,
+        "rmse_ratio": 0.0025778175331652164
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "name": "ragged_raw_qk",
+      "seq_lens": [
+        1,
+        8,
+        9,
+        16,
+        17,
+        32
+      ],
+      "heads": 16,
+      "expected_path": "general_shared_master",
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 1.768144647940062e-05,
+        "rmse_ratio": 0.0038228819612413645
+      },
+      "final_state": {
+        "max_abs": 0.007973313331604004,
+        "rmse": 0.00017650827066972852,
+        "rmse_ratio": 0.003351521445438266
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "name": "ragged_raw_qk",
+      "seq_lens": [
+        17,
+        33,
+        65,
+        127,
+        255,
+        511
+      ],
+      "heads": 16,
+      "expected_path": "general_shared_master",
+      "output": {
+        "max_abs": 0.00048828125,
+        "rmse": 1.6652184058330022e-05,
+        "rmse_ratio": 0.0036808147560805082
+      },
+      "final_state": {
+        "max_abs": 0.0041075050830841064,
+        "rmse": 0.00018403503054287285,
+        "rmse_ratio": 0.0035427045077085495
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "name": "ragged_raw_qk",
+      "seq_lens": [
+        1300,
+        547,
+        2048,
+        963,
+        271,
+        3063
+      ],
+      "heads": 16,
+      "expected_path": "general_shared_master",
+      "output": {
+        "max_abs": 0.000732421875,
+        "rmse": 1.617793896002695e-05,
+        "rmse_ratio": 0.003598368028178811
+      },
+      "final_state": {
+        "max_abs": 0.005053043365478516,
+        "rmse": 0.00017765216762199998,
+        "rmse_ratio": 0.003311896463856101
+      },
+      "output_finite": true,
+      "state_finite": true,
+      "pass": true
+    },
+    {
+      "name": "prefix_cancellation_known_limit",
+      "actual_token8_mean": 0.08837890625,
+      "ideal_without_fp32_prefix_cancellation": 0.044194173824159216,
+      "fp32_cancellation_value": 0.08838834764831843,
+      "absolute_loss": 0.044184732425840784,
+      "output_finite": true,
+      "state_finite": true,
+      "limit_reproduced": true
+    }
+  ],
+  "path": {
+    "name": "split4_actual_path",
+    "anchored_env": null,
+    "split4_observed": true,
+    "split4_events": [
+      {
+        "name": "void (anonymous namespace)::ptx_flash_kda_tma_recurrence_fixed_split_kernel<4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, float*, __nv_bfloat16*, (anonymous namespace)::WorkspacePtrs, int, int, int, long const*, int, bool, bool, bool)",
+        "count": 1,
+        "cuda_time_total_us": 69.47199999999975
+      }
+    ],
+    "events": [
+      {
+        "name": "(anonymous namespace)::ptx_flash_kda_prepare_tile_meta_kernel(int2*, int2*, int4*, int4*, int, int, long const*, int)",
+        "count": 1,
+        "cuda_time_total_us": 1.7600000000002183
+      },
+      {
+        "name": "void (anonymous namespace)::ptx_flash_kda_tma_prepare_kernel<false, true, false, true, false, false, false, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, (anonymous namespace)::WorkspacePtrs, float, float, bool, int, int, int, long const*, int, CUtensorMap_st const*, CUtensorMap_st const*, CUtensorMap_st const*, CUtensorMap_st const*, CUtensorMap_st const*, CUtensorMap_st const*, CUtensorMap_st const*, CUtensorMap_st const*, CUtensorMap_st const*)",
+        "count": 1,
+        "cuda_time_total_us": 24.0
+      },
+      {
+        "name": "void (anonymous namespace)::ptx_flash_kda_tma_recurrence_fixed_split_kernel<4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, float*, __nv_bfloat16*, (anonymous namespace)::WorkspacePtrs, int, int, int, long const*, int, bool, bool, bool)",
+        "count": 1,
+        "cuda_time_total_us": 69.47199999999975
+      }
+    ]
+  },
+  "pass": true
+}

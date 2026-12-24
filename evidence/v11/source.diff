@@ -1,0 +1,340 @@
+--- ../combined-v9-strong-register-block/csrc/flashkda_cuda.cu	2026-12-06 20:31:45.601045093 +0800
++++ csrc/flashkda_cuda.cu	2026-12-06 21:59:53.740293385 +0800
+@@ -2544,6 +2544,92 @@
+     int master_index,
+     bool use_master);
+ 
++__device__ __forceinline__ __nv_bfloat162 update_state_pair_register_master(
++    __nv_bfloat162 decay,
++    float add0,
++    float add1,
++    float* __restrict__ master_state) {
++  float2 gate = __bfloat1622float2(decay);
++  float value0 = fmaf(master_state[0], gate.x, add0);
++  float value1 = fmaf(master_state[1], gate.y, add1);
++  master_state[0] = value0;
++  master_state[1] = value1;
++  return __floats2bfloat162_rn(value0, value1);
++}
++
++template <int FixedSplits>
++__device__ __forceinline__ void mma_update_state_128x128_split_register_master(
++    __nv_bfloat16* __restrict__ state,
++    uint32_t u_addr,
++    uint32_t const (&b)[4],
++    __nv_bfloat162 gt_lo,
++    __nv_bfloat162 gt_hi,
++    int tid,
++    int row_block_begin,
++    float (&master_state)[kStateRowBlocks / FixedSplits][8]) {
++  static_assert(kStateRowBlocks % FixedSplits == 0, "fixed split must divide state rows");
++  constexpr int kStateRowBlocksPerSplit = kStateRowBlocks / FixedSplits;
++  int warp = tid >> 5;
++  int lane = tid & 31;
++  if (warp >= 8) {
++    return;
++  }
++  int col_block = warp;
++  int row_block_end = row_block_begin + kStateRowBlocksPerSplit;
++
++  uint32_t a[4];
++  int col_pair = (lane & 3) << 1;
++  load_rowmajor_transposed_m16n16_a_addr(
++      a,
++      u_addr + uint32_t(u_tile16_block_offset(row_block_begin) *
++                        sizeof(__nv_bfloat16)),
++      kUTileStride,
++      lane);
++
++#pragma unroll
++  for (int row_block = 0; row_block < kStateRowBlocksPerSplit; ++row_block) {
++    int logical_row_block = row_block_begin + row_block;
++    float c0[4] = {0.0f, 0.0f, 0.0f, 0.0f};
++    float c1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
++    uint32_t next_a[4];
++    if (logical_row_block + 1 < row_block_end) {
++      load_rowmajor_transposed_m16n16_a_addr(
++          next_a,
++          u_addr + uint32_t(u_tile16_block_offset(logical_row_block + 1) *
++                            sizeof(__nv_bfloat16)),
++          kUTileStride,
++          lane);
++    }
++    int state_block_off = state_tile16_split_block_offset(row_block, col_block);
++    __nv_bfloat16* state_block = state + state_block_off;
++    mma_m16n8k16_bf16(c0, a, b[0], b[1]);
++    mma_m16n8k16_bf16(c1, a, b[2], b[3]);
++
++    int local_row = lane >> 2;
++    __nv_bfloat162 updated = update_state_pair_register_master(
++        gt_lo, c0[0], c0[1], master_state[row_block]);
++    __nv_bfloat162 updated_bottom = update_state_pair_register_master(
++        gt_lo, c0[2], c0[3], master_state[row_block] + 2);
++    __nv_bfloat162 updated_hi = update_state_pair_register_master(
++        gt_hi, c1[0], c1[1], master_state[row_block] + 4);
++    __nv_bfloat162 updated_bottom_hi = update_state_pair_register_master(
++        gt_hi, c1[2], c1[3], master_state[row_block] + 6);
++
++    int state_idx_top = local_row * kStateTileStride + col_pair;
++    int state_idx_bottom = (local_row + 8) * kStateTileStride + col_pair;
++    bf162_store(state_block + state_idx_top, updated);
++    bf162_store(state_block + state_idx_bottom, updated_bottom);
++    bf162_store(state_block + state_idx_top + 8, updated_hi);
++    bf162_store(state_block + state_idx_bottom + 8, updated_bottom_hi);
++    if (logical_row_block + 1 < row_block_end) {
++      a[0] = next_a[0];
++      a[1] = next_a[1];
++      a[2] = next_a[2];
++      a[3] = next_a[3];
++    }
++  }
++}
++
+ template <int FixedSplits>
+ __device__ __forceinline__ void mma_update_state_128x128_split_preloaded(
+     __nv_bfloat16* __restrict__ state,
+@@ -5483,7 +5569,121 @@
+   }
+ }
+ 
+-template <int FixedSplits, bool IsVarlen = false>
++template <int FixedSplits>
++__device__ __forceinline__ void initialize_fixed_split_register_master(
++    __nv_bfloat16* __restrict__ state,
++    __nv_bfloat16 const* __restrict__ initial_state_bf16,
++    float const* __restrict__ initial_state_fp32,
++    int64_t state_base,
++    int row_begin,
++    bool has_state_in,
++    bool state_fp32,
++    int tid,
++    float (&master_state)[kStateRowBlocks / FixedSplits][8]) {
++  constexpr int kStateRowBlocksPerSplit = kStateRowBlocks / FixedSplits;
++  int warp = tid >> 5;
++  int lane = tid & 31;
++  if (warp >= 8) {
++    return;
++  }
++  int local_row = lane >> 2;
++  int col = warp * kChunk + ((lane & 3) << 1);
++#pragma unroll
++  for (int row_block = 0; row_block < kStateRowBlocksPerSplit; ++row_block) {
++    int row = row_begin + row_block * kChunk + local_row;
++    int split_row = row_block * kChunk + local_row;
++    float2 top = {0.0f, 0.0f};
++    float2 bottom = {0.0f, 0.0f};
++    float2 top_hi = {0.0f, 0.0f};
++    float2 bottom_hi = {0.0f, 0.0f};
++    if (has_state_in && state_fp32) {
++      top = *reinterpret_cast<float2 const*>(
++          initial_state_fp32 + state_base + int64_t(row) * kD + col);
++      bottom = *reinterpret_cast<float2 const*>(
++          initial_state_fp32 + state_base + int64_t(row + 8) * kD + col);
++      top_hi = *reinterpret_cast<float2 const*>(
++          initial_state_fp32 + state_base + int64_t(row) * kD + col + 8);
++      bottom_hi = *reinterpret_cast<float2 const*>(
++          initial_state_fp32 + state_base + int64_t(row + 8) * kD + col + 8);
++    } else if (has_state_in) {
++      top = bf162_to_f322(bf162_load(
++          initial_state_bf16 + state_base + int64_t(row) * kD + col));
++      bottom = bf162_to_f322(bf162_load(
++          initial_state_bf16 + state_base + int64_t(row + 8) * kD + col));
++      top_hi = bf162_to_f322(bf162_load(
++          initial_state_bf16 + state_base + int64_t(row) * kD + col + 8));
++      bottom_hi = bf162_to_f322(bf162_load(
++          initial_state_bf16 + state_base + int64_t(row + 8) * kD + col + 8));
++    }
++    master_state[row_block][0] = top.x;
++    master_state[row_block][1] = top.y;
++    master_state[row_block][2] = bottom.x;
++    master_state[row_block][3] = bottom.y;
++    master_state[row_block][4] = top_hi.x;
++    master_state[row_block][5] = top_hi.y;
++    master_state[row_block][6] = bottom_hi.x;
++    master_state[row_block][7] = bottom_hi.y;
++    bf162_store(state + state_tile16_split_offset(split_row, col), f322_to_bf162(top));
++    bf162_store(
++        state + state_tile16_split_offset(split_row + 8, col), f322_to_bf162(bottom));
++    bf162_store(
++        state + state_tile16_split_offset(split_row, col + 8), f322_to_bf162(top_hi));
++    bf162_store(
++        state + state_tile16_split_offset(split_row + 8, col + 8),
++        f322_to_bf162(bottom_hi));
++  }
++}
++
++template <int FixedSplits>
++__device__ __forceinline__ void export_fixed_split_register_master(
++    __nv_bfloat16* __restrict__ final_state_bf16,
++    float* __restrict__ final_state_fp32,
++    int64_t state_base,
++    int row_begin,
++    bool state_fp32,
++    int tid,
++    float const (&master_state)[kStateRowBlocks / FixedSplits][8]) {
++  constexpr int kStateRowBlocksPerSplit = kStateRowBlocks / FixedSplits;
++  int warp = tid >> 5;
++  int lane = tid & 31;
++  if (warp >= 8) {
++    return;
++  }
++  int local_row = lane >> 2;
++  int col = warp * kChunk + ((lane & 3) << 1);
++#pragma unroll
++  for (int row_block = 0; row_block < kStateRowBlocksPerSplit; ++row_block) {
++    int row = row_begin + row_block * kChunk + local_row;
++    float2 top = {master_state[row_block][0], master_state[row_block][1]};
++    float2 bottom = {master_state[row_block][2], master_state[row_block][3]};
++    float2 top_hi = {master_state[row_block][4], master_state[row_block][5]};
++    float2 bottom_hi = {master_state[row_block][6], master_state[row_block][7]};
++    if (state_fp32) {
++      *reinterpret_cast<float2*>(
++          final_state_fp32 + state_base + int64_t(row) * kD + col) = top;
++      *reinterpret_cast<float2*>(
++          final_state_fp32 + state_base + int64_t(row + 8) * kD + col) = bottom;
++      *reinterpret_cast<float2*>(
++          final_state_fp32 + state_base + int64_t(row) * kD + col + 8) = top_hi;
++      *reinterpret_cast<float2*>(
++          final_state_fp32 + state_base + int64_t(row + 8) * kD + col + 8) = bottom_hi;
++    } else {
++      bf162_store(
++          final_state_bf16 + state_base + int64_t(row) * kD + col, f322_to_bf162(top));
++      bf162_store(
++          final_state_bf16 + state_base + int64_t(row + 8) * kD + col,
++          f322_to_bf162(bottom));
++      bf162_store(
++          final_state_bf16 + state_base + int64_t(row) * kD + col + 8,
++          f322_to_bf162(top_hi));
++      bf162_store(
++          final_state_bf16 + state_base + int64_t(row + 8) * kD + col + 8,
++          f322_to_bf162(bottom_hi));
++    }
++  }
++}
++
++template <int FixedSplits, bool IsVarlen = false, bool RegisterMaster = false>
+ __global__ __launch_bounds__(kThreads, 2) void ptx_flash_kda_tma_recurrence_fixed_split_kernel(
+     __nv_bfloat16 const* __restrict__ v,
+     __nv_bfloat16 const* __restrict__ initial_state_bf16,
+@@ -5516,8 +5716,12 @@
+   __nv_bfloat16* beta_act_stage = smem_alloc<__nv_bfloat16>(smem, 2 * kChunk);
+   __nv_bfloat16* gt_stage = smem_alloc<__nv_bfloat16>(smem, 2 * kD);
+   __nv_bfloat16* u_tile = smem_alloc<__nv_bfloat16>(smem, kUTileElems);
+-  float* master_state = smem_alloc<float>(
+-      smem, kStateRowBlocksPerSplit * kChunk * kMasterStateStride);
++  float* master_state = nullptr;
++  if constexpr (!RegisterMaster) {
++    master_state = smem_alloc<float>(
++        smem, kStateRowBlocksPerSplit * kChunk * kMasterStateStride);
++  }
++  float master_state_register[RegisterMaster ? kStateRowBlocksPerSplit : 1][8];
+   uint32_t state_smem_addr = smem_addr_u32(state);
+   uint32_t kd_stage_smem_addr = smem_addr_u32(kd_stage);
+   uint32_t qd_stage_smem_addr = smem_addr_u32(qd_stage);
+@@ -5557,7 +5761,18 @@
+   bool use_master = IsVarlen && n_seq == 1 && h_count == 16 &&
+       ws.softplus == 2 && has_state_in && has_state_out && state_fp32;
+ 
+-  if (has_state_in && state_fp32) {
++  if constexpr (RegisterMaster) {
++    initialize_fixed_split_register_master<FixedSplits>(
++        state,
++        initial_state_bf16,
++        initial_state_fp32,
++        state_base,
++        row_begin,
++        has_state_in,
++        state_fp32,
++        tid,
++        master_state_register);
++  } else if (has_state_in && state_fp32) {
+     for (int pair = tid; pair < (kSplitRows * kD / 2); pair += kThreads) {
+       int local_row = pair >> 6;
+       int row = row_begin + local_row;
+@@ -5663,17 +5878,29 @@
+         gt,
+         tid);
+     __syncthreads();
+-    mma_update_state_128x128_split_preloaded<FixedSplits>(
+-        state,
+-        state_smem_addr,
+-        u_tile_smem_addr,
+-        update_b,
+-        update_gt_lo,
+-        update_gt_hi,
+-        tid,
+-        row_block_begin,
+-        master_state,
+-        use_master);
++    if constexpr (RegisterMaster) {
++      mma_update_state_128x128_split_register_master<FixedSplits>(
++          state,
++          u_tile_smem_addr,
++          update_b,
++          update_gt_lo,
++          update_gt_hi,
++          tid,
++          row_block_begin,
++          master_state_register);
++    } else {
++      mma_update_state_128x128_split_preloaded<FixedSplits>(
++          state,
++          state_smem_addr,
++          u_tile_smem_addr,
++          update_b,
++          update_gt_lo,
++          update_gt_hi,
++          tid,
++          row_block_begin,
++          master_state,
++          use_master);
++    }
+ 
+     if (tile + 1 < t_tiles) {
+       cp_async_wait_all();
+@@ -5684,7 +5911,16 @@
+   }
+ 
+   if (has_state_out) {
+-    if (state_fp32) {
++    if constexpr (RegisterMaster) {
++      export_fixed_split_register_master<FixedSplits>(
++          final_state_bf16,
++          final_state_fp32,
++          state_base,
++          row_begin,
++          state_fp32,
++          tid,
++          master_state_register);
++    } else if (state_fp32) {
+       for (int pair = tid; pair < (kSplitRows * kD / 2); pair += kThreads) {
+         int local_row = pair >> 6;
+         int row = row_begin + local_row;
+@@ -6179,6 +6415,9 @@
+     configure_cuda_kernel(
+         ptx_flash_kda_tma_recurrence_fixed_split_kernel<kFixedRecurrenceSplitsH32, true>,
+         k2_split_h32_smem);
++    configure_cuda_kernel(
++        ptx_flash_kda_tma_recurrence_fixed_split_kernel<kFixedRecurrenceSplitsH32, true, true>,
++        fixed_split_recurrence_smem_bytes<kFixedRecurrenceSplitsH32>());
+     configure_recurrence_legacy_one<2, true, false>(k2_smem);
+   });
+ }
+@@ -6791,7 +7030,7 @@
+       is_varlen && int(n_seq) == 1 && (total_t % kChunk) == 0 && int(h) == 16 &&
+       ws.softplus == 2 && has_state_in && has_state_out && state_fp32;
+   if (use_strict_single_varlen_split) {
+-    k2_split_h32_smem = k2_split_h32_master_smem;
++    k2_split_h32_smem = fixed_split_recurrence_smem_bytes<kFixedRecurrenceSplitsH32>();
+   }
+   dim3 grid_recur{static_cast<unsigned int>(n_seq), static_cast<unsigned int>(h)};
+   dim3 block_recur(use_tma_recurrence && kUseDualColRecurrence ? 160 : kThreads);
+@@ -6802,7 +7041,7 @@
+         static_cast<unsigned int>(n_seq),
+         static_cast<unsigned int>(h),
+         static_cast<unsigned int>(kFixedRecurrenceSplitsH32)};
+-    ptx_flash_kda_tma_recurrence_fixed_split_kernel<kFixedRecurrenceSplitsH32, true><<<
++    ptx_flash_kda_tma_recurrence_fixed_split_kernel<kFixedRecurrenceSplitsH32, true, true><<<
+         grid_recur_split,
+         kThreads,
+         k2_split_h32_smem,
